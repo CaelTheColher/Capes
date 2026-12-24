@@ -10,7 +10,8 @@ import me.cael.capes.Capes.identifier
 import me.cael.capes.handler.data.CosmeticaData
 import me.cael.capes.handler.data.MCMData
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.texture.DynamicTexture
+import net.minecraft.client.renderer.texture.ExternalTextureProvider
+import net.minecraft.client.renderer.texture.TextureResources
 import net.minecraft.core.ClientAsset
 import net.minecraft.core.UUIDUtil
 import java.io.InputStream
@@ -142,8 +143,10 @@ class PlayerHandler(var profile: GameProfile) {
                 if (animated) {
                     val animatedCapeFrames = parseAnimatedCape(cape)
                     animatedCapeFrames.forEach { (frame, texture) ->
-                        Minecraft.getInstance().textureManager.register(
-                            identifier("$uuid/$frame"), DynamicTexture({"$uuid/$frame"}, texture)
+                        val id = identifier("$uuid/$frame")
+                        Minecraft.getInstance().textureManager.registerProvider(
+                            id,
+                            ExternalTextureProvider(TextureResources.from2dImage({ "$uuid/$frame" }, texture))
                         )
                     }
                     this.maxFrames = animatedCapeFrames.size
@@ -151,8 +154,10 @@ class PlayerHandler(var profile: GameProfile) {
                     this.hasAnimatedCape = true
                 } else {
                     this.hasElytraTexture = cape.width.floorDiv(cape.height) == 2
-                    Minecraft.getInstance().textureManager.register(
-                        identifier(uuid.toString()), DynamicTexture({uuid.toString()}, parseCape(cape))
+                    val id = identifier(uuid.toString())
+                    Minecraft.getInstance().textureManager.registerProvider(
+                        id,
+                        ExternalTextureProvider(TextureResources.from2dImage({ uuid.toString() }, parseCape(cape)))
                     )
                     this.hasCape = true
                 }
