@@ -32,8 +32,8 @@ open class MainMenu(parent: Screen, gameOptions: Options) : OptionsSubScreen(par
     override fun addOptions() {
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
         graphics.centeredText(font, title, width / 2, 20, 16777215)
     }
 }
