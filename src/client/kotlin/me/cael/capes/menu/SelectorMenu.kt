@@ -50,8 +50,8 @@ class SelectorMenu(parent: Screen, gameOptions: Options) : MainMenu(parent, game
     }
 
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
 
         val playerX = (width/2) - 50
         val playerY = 65
